@@ -1,0 +1,64 @@
+<!-- Registration:- -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - PYQ Hub</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <img src="images/logo.png" alt="PYQ Hub Logo">
+        <h1>PYQ HUB</h1>
+    </header>
+
+    <h2>Create Your Account</h2>
+
+    <form id="registerForm">
+
+        <label>Full Name</label>
+        <br>
+        <input type="text" id="fullName" placeholder="Enter your name" required>
+
+        <br><br>
+
+        <label>Email Address</label>
+        <br>
+        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+
+        <br><br>
+
+        <label>Password</label>
+        <br>
+        <input type="password" id="registerPassword" placeholder="Create password" minlength="6" required>
+
+        <br><br>
+
+        <label>Confirm Password</label>
+        <br>
+        <input type="password" id="confirmPassword" placeholder="Confirm password" minlength="6" required>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already registered?
+        <a href="login.html">Login Here</a>
+    </p>
+
+    <a href="index.html">Back to Home</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
