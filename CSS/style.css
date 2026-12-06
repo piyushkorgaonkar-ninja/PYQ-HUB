@@ -322,5 +322,13 @@ footer p {
     border-radius: 5px;
     margin-top: 10px;
 }
+marquee{
+    background-color:#0879c9;
+    color:white;
+    padding:12px;
+    font-size:15px;
+    border-radius:6px
+    font-weight:bold;
+}
 
 
