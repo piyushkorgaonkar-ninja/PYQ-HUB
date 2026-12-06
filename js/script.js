@@ -1,4 +1,4 @@
-
+z
 
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -152,52 +152,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // PYQ HUB - One Click PDF Download for all Supabase PDFs
 
-    const pdfLinks = document.querySelectorAll(
-        'a[href*="/storage/v1/object/sign/"]'
-    );
+// PYQ HUB - Public PDF Downloads
 
-    pdfLinks.forEach(function (link) {
+const pdfLinks = document.querySelectorAll(
+    'a[href*="/storage/v1/object/sign/"], a[href*="/storage/v1/object/public/"]'
+);
 
-        link.addEventListener("click", async function (event) {
+pdfLinks.forEach(function (link) {
 
-            event.preventDefault();
+    link.addEventListener("click", function (event) {
 
-            try {
-                const url = new URL(link.href);
+        event.preventDefault();
 
-                const parts = url.pathname.split("/");
-                const signIndex = parts.indexOf("sign");
+        try {
+            const url = new URL(link.href);
+            const parts = url.pathname.split("/");
 
-                if (signIndex === -1 || !parts[signIndex + 1]) {
-                    throw new Error("Invalid PDF link.");
-                }
+            const objectIndex = parts.indexOf("object");
+            const accessType = parts[objectIndex + 1];
 
-                const bucketName = decodeURIComponent(parts[signIndex + 1]);
-
-                const filePath = parts
-                    .slice(signIndex + 2)
-                    .map(part => decodeURIComponent(part))
-                    .join("/");
-
-                const { data, error } = await supabase.storage
-                    .from(bucketName)
-                    .createSignedUrl(filePath, 60, {
-                        download: true
-                    });
-
-                if (error) {
-                    throw error;
-                }
-
-                window.location.href = data.signedUrl;
-
-            } catch (error) {
-                alert("PDF download failed: " + error.message);
-                console.error(error);
+            if (
+                objectIndex === -1 ||
+                !["sign", "public"].includes(accessType)
+            ) {
+                throw new Error("Invalid PDF link.");
             }
 
-        });
+            const bucketName = decodeURIComponent(parts[objectIndex + 2]);
+
+            const filePath = parts
+                .slice(objectIndex + 3)
+                .map(part => decodeURIComponent(part))
+                .join("/");
+
+            const { data } = supabase.storage
+                .from(bucketName)
+                .getPublicUrl(filePath);
+
+            const downloadUrl = new URL(data.publicUrl);
+            downloadUrl.searchParams.set("download", "1");
+
+            window.location.href = downloadUrl.toString();
+
+        } catch (error) {
+            alert("PDF download failed: " + error.message);
+            console.error(error);
+        }
 
     });
 
 });
+    
+    
