@@ -185,12 +185,12 @@ pdfLinks.forEach(function (link) {
                 .map(part => decodeURIComponent(part))
                 .join("/");
             const { data } = supabase.storage
-    .from(bucketName)
-    .getPublicUrl(filePath, {
-        download: true
+                .from(bucketName)
+                .getPublicUrl(filePath, {
+                    download: true
     });
 
-window.location.href = data.publicUrl;
+            window.location.href = data.publicUrl;
             
 
         } catch (error) {
