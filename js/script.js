@@ -184,15 +184,14 @@ pdfLinks.forEach(function (link) {
                 .slice(objectIndex + 3)
                 .map(part => decodeURIComponent(part))
                 .join("/");
-
             const { data } = supabase.storage
-                .from(bucketName)
-                .getPublicUrl(filePath);
+    .from(bucketName)
+    .getPublicUrl(filePath, {
+        download: true
+    });
 
-            const downloadUrl = new URL(data.publicUrl);
-            downloadUrl.searchParams.set("download", "1");
-
-            window.location.href = downloadUrl.toString();
+window.location.href = data.publicUrl;
+            
 
         } catch (error) {
             alert("PDF download failed: " + error.message);
