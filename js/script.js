@@ -79,26 +79,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Protect Student Dashboard
-    if (window.location.pathname.endsWith("dashboard.html")) {
-        checkStudentLogin();
-    }
-
-    async function checkStudentLogin() {
-        const { data, error } = await supabase.auth.getUser();
-
-        if (error || !data.user) {
-            alert("Please login first!");
-            window.location.replace("login.html");
-            return;
-        }
-
-        const studentEmail = document.getElementById("studentEmail");
-
-        if (studentEmail) {
-            studentEmail.textContent =
-                data.user.user_metadata.full_name || data.user.email;
-        }
-    }
 
     // Student Logout
     const logoutButton = document.getElementById("logoutBtn");
